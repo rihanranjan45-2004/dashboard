@@ -2,7 +2,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytics Dashboard</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Dynamic Analytics Dashboard</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
     * {
@@ -22,9 +22,8 @@
         min-height: 100vh;
     }
 
-    /* Sidebar */
     .sidebar {
-        width: 250px;
+        width: 240px;
         background: #111827;
         color: white;
         padding: 25px 15px;
@@ -33,9 +32,9 @@
     }
 
     .logo {
-        font-size: 24px;
-        font-weight: bold;
         text-align: center;
+        font-size: 25px;
+        font-weight: bold;
         margin-bottom: 40px;
     }
 
@@ -52,7 +51,6 @@
         margin: 8px 0;
         border-radius: 10px;
         cursor: pointer;
-        transition: 0.3s;
     }
 
     .menu li:hover,
@@ -60,15 +58,10 @@
         background: #2563eb;
     }
 
-    .menu i {
-        margin-right: 12px;
-    }
-
-    /* Main Content */
     .main {
-        margin-left: 250px;
+        margin-left: 240px;
         padding: 25px;
-        width: calc(100% - 250px);
+        width: calc(100% - 240px);
     }
 
     .topbar {
@@ -87,30 +80,21 @@
         margin-top: 5px;
     }
 
-    .top-actions {
-        display: flex;
-        gap: 15px;
-        align-items: center;
-    }
-
-    .search {
-        padding: 12px 18px;
+    .add-btn {
+        background: #2563eb;
+        color: white;
         border: none;
-        border-radius: 10px;
-        background: white;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-
-    .theme-btn {
-        padding: 12px 15px;
-        border: none;
+        padding: 13px 20px;
         border-radius: 10px;
         cursor: pointer;
-        background: #111827;
-        color: white;
+        font-size: 15px;
     }
 
-    /* KPI Cards */
+    .add-btn:hover {
+        background: #1d4ed8;
+    }
+
+    /* Cards */
     .cards {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -123,21 +107,6 @@
         padding: 22px;
         border-radius: 16px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-        transition: 0.3s;
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-    }
-
-    .card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .card-icon {
-        font-size: 28px;
     }
 
     .card h3 {
@@ -150,12 +119,6 @@
         font-size: 28px;
     }
 
-    .growth {
-        color: #16a34a;
-        font-size: 13px;
-        margin-top: 8px;
-    }
-
     /* Charts */
     .charts {
         display: grid;
@@ -164,19 +127,7 @@
         margin-bottom: 25px;
     }
 
-    .chart-box {
-        background: white;
-        padding: 22px;
-        border-radius: 16px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-    }
-
-    .chart-box h2 {
-        margin-bottom: 20px;
-        font-size: 18px;
-    }
-
-    /* Table */
+    .chart-box,
     .table-box {
         background: white;
         padding: 22px;
@@ -184,24 +135,26 @@
         box-shadow: 0 5px 20px rgba(0,0,0,0.06);
     }
 
+    .chart-box h2,
     .table-box h2 {
         margin-bottom: 20px;
     }
 
+    /* Table */
     table {
         width: 100%;
         border-collapse: collapse;
     }
 
-    th, td {
-        padding: 15px;
+    th,
+    td {
+        padding: 14px;
         text-align: left;
         border-bottom: 1px solid #e5e7eb;
     }
 
     th {
         color: #6b7280;
-        font-size: 14px;
     }
 
     .status {
@@ -220,32 +173,59 @@
         color: #b45309;
     }
 
-    /* Dark Mode */
-    body.dark {
-        background: #0f172a;
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background: white;
+        width: 420px;
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .modal-content h2 {
+        margin-bottom: 20px;
+    }
+
+    .modal-content input,
+    .modal-content select {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+    }
+
+    .save-btn {
+        width: 100%;
+        padding: 13px;
+        margin-top: 12px;
+        background: #16a34a;
         color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
     }
 
-    body.dark .card,
-    body.dark .chart-box,
-    body.dark .table-box,
-    body.dark .search {
-        background: #1e293b;
+    .close-btn {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        background: #ef4444;
         color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
     }
 
-    body.dark p,
-    body.dark h3,
-    body.dark th {
-        color: #cbd5e1;
-    }
-
-    body.dark td {
-        border-color: #334155;
-    }
-
-    /* Responsive */
-    @media (max-width: 1100px) {
+    @media (max-width: 1000px) {
         .cards {
             grid-template-columns: repeat(2, 1fr);
         }
@@ -260,26 +240,18 @@
             width: 70px;
         }
 
+        .sidebar .menu span,
         .logo {
-            font-size: 0;
-        }
-
-        .logo span {
-            font-size: 24px;
-        }
-
-        .menu li {
-            text-align: center;
-        }
-
-        .menu li span {
             display: none;
         }
 
         .main {
             margin-left: 70px;
             width: calc(100% - 70px);
-            padding: 15px;
+        }
+
+        .cards {
+            grid-template-columns: 1fr;
         }
 
         .topbar {
@@ -287,91 +259,62 @@
             align-items: flex-start;
             gap: 15px;
         }
-
-        .cards {
-            grid-template-columns: 1fr;
-        }
-
-        table {
-            font-size: 12px;
-        }
     }
 </style>
 
 </head><body><div class="dashboard"><!-- Sidebar -->
 <aside class="sidebar">
-    <div class="logo">Data<span>Pro</span></div>
+
+    <div class="logo">
+        Data<span>Pro</span>
+    </div>
 
     <ul class="menu">
         <li class="active">📊 <span>Dashboard</span></li>
         <li>📈 <span>Analytics</span></li>
         <li>👥 <span>Customers</span></li>
         <li>🛒 <span>Orders</span></li>
-        <li>⚙️ <span>Settings</span></li>
     </ul>
+
 </aside>
 
-<!-- Main Content -->
+<!-- Main -->
 <main class="main">
 
-    <!-- Topbar -->
     <div class="topbar">
+
         <div>
-            <h1>Dashboard Overview</h1>
-            <p>Welcome back! Here's what's happening today.</p>
+            <h1>Sales Dashboard</h1>
+            <p>Manage and analyze your business data</p>
         </div>
 
-        <div class="top-actions">
-            <input class="search" type="text" placeholder="Search...">
-            <button class="theme-btn" onclick="toggleTheme()">🌙</button>
-        </div>
+        <button class="add-btn" onclick="openModal()">
+            + Add Transaction
+        </button>
+
     </div>
 
     <!-- KPI Cards -->
     <section class="cards">
 
         <div class="card">
-            <div class="card-header">
-                <div>
-                    <h3>Total Revenue</h3>
-                    <h2>₹8,45,200</h2>
-                    <p class="growth">▲ 12.5% this month</p>
-                </div>
-                <div class="card-icon">💰</div>
-            </div>
+            <h3>Total Revenue</h3>
+            <h2 id="totalRevenue">₹0</h2>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <div>
-                    <h3>Total Users</h3>
-                    <h2>24,580</h2>
-                    <p class="growth">▲ 8.2% this month</p>
-                </div>
-                <div class="card-icon">👥</div>
-            </div>
+            <h3>Total Orders</h3>
+            <h2 id="totalOrders">0</h2>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <div>
-                    <h3>Total Orders</h3>
-                    <h2>12,450</h2>
-                    <p class="growth">▲ 5.4% this month</p>
-                </div>
-                <div class="card-icon">🛒</div>
-            </div>
+            <h3>Total Customers</h3>
+            <h2 id="totalCustomers">0</h2>
         </div>
 
         <div class="card">
-            <div class="card-header">
-                <div>
-                    <h3>Conversion Rate</h3>
-                    <h2>68.4%</h2>
-                    <p class="growth">▲ 3.1% this month</p>
-                </div>
-                <div class="card-icon">📈</div>
-            </div>
+            <h3>Average Order</h3>
+            <h2 id="averageOrder">₹0</h2>
         </div>
 
     </section>
@@ -385,7 +328,7 @@
         </div>
 
         <div class="chart-box">
-            <h2>Sales by Category</h2>
+            <h2>Category Sales</h2>
             <canvas id="categoryChart"></canvas>
         </div>
 
@@ -393,102 +336,242 @@
 
     <!-- Table -->
     <section class="table-box">
-        <h2>Recent Transactions</h2>
+
+        <h2>Transaction History</h2>
 
         <table>
+
             <thead>
                 <tr>
                     <th>Customer</th>
                     <th>Product</th>
+                    <th>Category</th>
                     <th>Amount</th>
                     <th>Date</th>
                     <th>Status</th>
                 </tr>
             </thead>
 
-            <tbody>
-                <tr>
-                    <td>Rahul Kumar</td>
-                    <td>Laptop</td>
-                    <td>₹75,000</td>
-                    <td>21 July 2026</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
+            <tbody id="transactionTable"></tbody>
 
-                <tr>
-                    <td>Priya Sharma</td>
-                    <td>Smartphone</td>
-                    <td>₹32,000</td>
-                    <td>20 July 2026</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
-
-                <tr>
-                    <td>Amit Singh</td>
-                    <td>Headphones</td>
-                    <td>₹5,500</td>
-                    <td>19 July 2026</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-            </tbody>
         </table>
+
     </section>
 
 </main>
 
+</div><!-- Add Transaction Modal --><div class="modal" id="modal"><div class="modal-content">
+
+    <h2>Add New Transaction</h2>
+
+    <input type="text" id="customer" placeholder="Customer Name">
+
+    <input type="text" id="product" placeholder="Product Name">
+
+    <select id="category">
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Food">Food</option>
+        <option value="Others">Others</option>
+    </select>
+
+    <input type="number" id="amount" placeholder="Amount">
+
+    <input type="date" id="date">
+
+    <select id="status">
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+    </select>
+
+    <button class="save-btn" onclick="addTransaction()">
+        Save Transaction
+    </button>
+
+    <button class="close-btn" onclick="closeModal()">
+        Close
+    </button>
+
+</div>
+
 </div><script>
 
-    // Revenue Chart
-    const revenueCtx = document.getElementById('revenueChart');
-
-    new Chart(revenueCtx, {
-        type: 'line',
-        data: {
-            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-            datasets: [{
-                label: 'Revenue',
-                data: [45000, 62000, 58000, 85000, 78000, 110000, 125000],
-                borderWidth: 3,
-                tension: 0.4,
-                fill: true
-            }]
+    // Data Array
+    let transactions = [
+        {
+            customer: "Rahul Kumar",
+            product: "Laptop",
+            category: "Electronics",
+            amount: 75000,
+            date: "2026-07-21",
+            status: "Completed"
         },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    display: false
-                }
-            }
+        {
+            customer: "Priya Sharma",
+            product: "Dress",
+            category: "Clothing",
+            amount: 2500,
+            date: "2026-07-20",
+            status: "Completed"
         }
-    });
+    ];
 
-    // Category Chart
-    const categoryCtx = document.getElementById('categoryChart');
+    let revenueChart;
+    let categoryChart;
 
-    new Chart(categoryCtx, {
-        type: 'doughnut',
-        data: {
-            labels: ['Electronics', 'Clothing', 'Food', 'Others'],
-            datasets: [{
-                data: [45, 25, 20, 10],
-                borderWidth: 2
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    position: 'bottom'
-                }
-            }
-        }
-    });
-
-    // Dark Mode
-    function toggleTheme() {
-        document.body.classList.toggle('dark');
+    // Open Modal
+    function openModal() {
+        document.getElementById("modal").style.display = "flex";
     }
+
+    // Close Modal
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+
+    // Add Transaction
+    function addTransaction() {
+
+        const customer = document.getElementById("customer").value;
+        const product = document.getElementById("product").value;
+        const category = document.getElementById("category").value;
+        const amount = Number(document.getElementById("amount").value);
+        const date = document.getElementById("date").value;
+        const status = document.getElementById("status").value;
+
+        if (!customer || !product || !amount || !date) {
+            alert("Please fill all required fields!");
+            return;
+        }
+
+        transactions.push({
+            customer,
+            product,
+            category,
+            amount,
+            date,
+            status
+        });
+
+        updateDashboard();
+
+        closeModal();
+
+        document.querySelectorAll(".modal-content input").forEach(input => {
+            input.value = "";
+        });
+    }
+
+    // Update Dashboard
+    function updateDashboard() {
+
+        let totalRevenue = 0;
+        let customers = new Set();
+        let categoryData = {};
+
+        const table = document.getElementById("transactionTable");
+
+        table.innerHTML = "";
+
+        transactions.forEach(transaction => {
+
+            totalRevenue += transaction.amount;
+
+            customers.add(transaction.customer);
+
+            categoryData[transaction.category] =
+                (categoryData[transaction.category] || 0)
+                + transaction.amount;
+
+            table.innerHTML += `
+                <tr>
+                    <td>${transaction.customer}</td>
+                    <td>${transaction.product}</td>
+                    <td>${transaction.category}</td>
+                    <td>₹${transaction.amount.toLocaleString()}</td>
+                    <td>${transaction.date}</td>
+                    <td>
+                        <span class="status ${
+                            transaction.status === "Completed"
+                            ? "completed"
+                            : "pending"
+                        }">
+                            ${transaction.status}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("totalRevenue").innerText =
+            "₹" + totalRevenue.toLocaleString();
+
+        document.getElementById("totalOrders").innerText =
+            transactions.length;
+
+        document.getElementById("totalCustomers").innerText =
+            customers.size;
+
+        document.getElementById("averageOrder").innerText =
+            "₹" + Math.round(totalRevenue / transactions.length).toLocaleString();
+
+        updateCharts(categoryData);
+    }
+
+    // Update Charts
+    function updateCharts(categoryData) {
+
+        const labels = Object.keys(categoryData);
+        const values = Object.values(categoryData);
+
+        if (revenueChart) {
+            revenueChart.destroy();
+        }
+
+        if (categoryChart) {
+            categoryChart.destroy();
+        }
+
+        revenueChart = new Chart(
+            document.getElementById("revenueChart"),
+            {
+                type: "bar",
+                data: {
+                    labels: transactions.map(t => t.date),
+                    datasets: [{
+                        label: "Revenue",
+                        data: transactions.map(t => t.amount),
+                        borderWidth: 1
+                    }]
+                }
+            }
+        );
+
+        categoryChart = new Chart(
+            document.getElementById("categoryChart"),
+            {
+                type: "doughnut",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: "bottom"
+                        }
+                    }
+                }
+            }
+        );
+    }
+
+    // Initial Dashboard Load
+    updateDashboard();
 
 </script></body>
 </html>
